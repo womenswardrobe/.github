@@ -103,9 +103,8 @@ black-and-white boutique look, fast pages, and a checkout that takes a minute.
 
 ```mermaid
 flowchart LR
-    U["📱 Shopper"] -->|HTTPS| E["Cloudflare + nginx · TLS edge"]
-    E -->|"/*"| W["Next.js 15 · App Router<br/>Storefront + admin"]
-    E -->|"/api/*"| A["Express + TypeScript<br/>REST API"]
+    U["📱 Shopper"] -->|"/*"| W["Next.js 15 · App Router<br/>Storefront + admin"]
+    U -->|"/api/*"| A["Express + TypeScript<br/>REST API"]
     W -->|SSR data| A
     A --> C["@ww/core · domain & data layer"]
     C --> DB[("PostgreSQL<br/>via Prisma")]
